@@ -1,0 +1,10 @@
+﻿confluent-kafka
+psycopg2-binary
+python-dotenv
+streamlit
+pandas
+plotly
+requests
+pytest
+streamlit-autorefresh
+africastalking

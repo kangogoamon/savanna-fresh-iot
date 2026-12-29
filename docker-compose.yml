@@ -1,0 +1,40 @@
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.3.1
+    container_name: savanna-redpanda
+    command:
+      - redpanda
+      - start
+      - --mode
+      - dev-container
+      - --smp
+      - "1"
+      - --default-log-level=info
+    ports:
+      - "9092:9092"
+      - "9644:9644"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+
+  postgres:
+    image: postgres:16
+    container_name: savanna-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: savanna_iot
+      POSTGRES_USER: savanna_user
+      POSTGRES_PASSWORD: savanna_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U savanna_user -d savanna_iot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  redpanda_data:
+  postgres_data:
